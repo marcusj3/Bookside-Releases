@@ -17,6 +17,10 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Optional storage test
+
+**Check compatibility** stays read-only. **Test secure storage** can start KDE's existing ksecretd service as a transient user unit. It may keep running for the rest of the session. No startup setting is changed. If the default Secret Service wallet is already unlocked, Bookside uses secret-tool to store and read a random test value, attempts to delete only that entry, then checks for its absence. If cleanup cannot be confirmed, a harmless entry named **Bookside storage test** may remain. The test never needs an Audible login. Success confirms a working round trip only. It cannot establish encryption at rest, app isolation or which provider owns Secret Service.
+
 ## Playback
 
 Put your playable M4B or M4A files directly in `~/Audiobooks`. Choose **Downloaded books → Play offline**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
