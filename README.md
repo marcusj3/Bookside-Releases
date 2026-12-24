@@ -17,6 +17,12 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## My Library · alpha.13
+
+Open **Bookside → My Library** in Gaming Mode. Search for a title or author, sort by **Continue listening**, **Title** or **Author**, and turn on **Downloaded only** for offline playback. Select a playable book to start or resume. Stop playback before switching titles. Use **Refresh** after adding books. No service setup is required.
+
+The panel reads files in `~/Audiobooks` and the last local Unabridged library cache. It uses cached authors, small covers and progress when available. A book marked **Not downloaded** has metadata only. Bookside does not fetch books or artwork from Audible. Local progress takes precedence over cached positions.
+
 ## Optional isolated service preview
 
 1. In **Bookside → Check compatibility**, choose **Create service setup shortcut**. This only creates a desktop shortcut. You do not need Native Setup or the local vault.
@@ -28,9 +34,9 @@ The optional installer adds root-owned files under `/etc/bookside-isolation-v1` 
 
 The gaming user can trigger the status check. The service accepts no account requests and returns no credentials. This check does not prove isolation against a compromised operating system, administrator or malicious installer. Only run the verified release on a trusted system. If setup or removal fails, keep the shortcut and review the terminal message.
 
-## Optional local vault preview
+## Existing local vault preview
 
-Open **Check compatibility → Create local vault**. Bookside generates a random local record. Select **Check compatibility** again, including after a restart, to verify the saved record. **Remove local vault → Confirm removal** deletes the preview file even if decryption is unavailable. It leaves your books, positions, Unabridged data and shared system keys alone. Local file removal cannot erase backups or revoke a remote session.
+If you created a preview record in an earlier beta, use **Check compatibility** to verify it. New previews are no longer offered in the panel. **Remove local vault → Confirm removal** deletes the preview file even if decryption is unavailable. It leaves your books, positions, Unabridged data and shared system keys alone. Local file removal cannot erase backups or revoke a remote session.
 
 The backend uses systemd-creds with the current user, host and TPM2. Only recognized user-scoped host + TPM2 formats are accepted. It verifies a round trip before saving ciphertext in a private file at `$XDG_DATA_HOME/bookside/vault/local-v1.cred` (normally `~/.local/share/bookside/vault/local-v1.cred`). The backend passes data through pipes and only sends status messages to Decky. No decrypted record is cached. The vault is optional and independent of local playback. There is no KWallet dependency.
 
@@ -38,6 +44,6 @@ The backend uses systemd-creds with the current user, host and TPM2. Only recogn
 
 ## Playback
 
-Put your playable M4B or M4A files directly in `~/Audiobooks`. Choose **Downloaded books → Play offline**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
+Put your playable M4B or M4A files directly in `~/Audiobooks`. Select a title in **My Library**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
 
-This beta is experimental. The isolated service preview needs validation on SteamOS.
+This beta is experimental. The library panel still needs testing on SteamOS.
