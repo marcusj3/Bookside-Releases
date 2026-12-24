@@ -17,6 +17,17 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Optional isolated service preview
+
+1. In **Bookside → Check compatibility**, choose **Create service setup shortcut**. This only creates a desktop shortcut. You do not need Native Setup or the local vault.
+2. In Desktop Mode, open **Bookside Service**. Review the setup prompt. If you approve, enter your SteamOS administrator password only in the system sudo prompt in Konsole. No Amazon sign-in is involved.
+3. Return to Gaming Mode. Open **Check compatibility** and look for **Isolated service · passed · separate user, sample verified**. Repeat after restarting SteamOS to verify persistence. This is an experimental Linux service. Its operation on the Legion still needs to be confirmed.
+4. **Before uninstalling Bookside or rolling back**, reopen the same Desktop shortcut and approve removal. You can then delete the shortcut. Removing the plugin alone leaves the system service installed.
+
+The optional installer adds root-owned files under `/etc/bookside-isolation-v1` and two systemd units under `/etc/systemd/system`. It enables a local socket at boot. Connecting starts a restricted worker under a separate dynamic user. The worker checks a new disposable sample supplied by systemd from a host + TPM2 encrypted file, replies with a fixed result and exits. Setup may initialize shared system keys. Removal leaves shared keys, books, playback positions, Unabridged and the alpha.11 vault untouched. It never remounts SteamOS or installs packages.
+
+The gaming user can trigger the status check. The service accepts no account requests and returns no credentials. This check does not prove isolation against a compromised operating system, administrator or malicious installer. Only run the verified release on a trusted system. If setup or removal fails, keep the shortcut and review the terminal message.
+
 ## Optional local vault preview
 
 Open **Check compatibility → Create local vault**. Bookside generates a random local record. Select **Check compatibility** again, including after a restart, to verify the saved record. **Remove local vault → Confirm removal** deletes the preview file even if decryption is unavailable. It leaves your books, positions, Unabridged data and shared system keys alone. Local file removal cannot erase backups or revoke a remote session.
@@ -29,4 +40,4 @@ The backend uses systemd-creds with the current user, host and TPM2. Only recogn
 
 Put your playable M4B or M4A files directly in `~/Audiobooks`. Choose **Downloaded books → Play offline**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
 
-This beta is experimental. The local vault preview needs validation on SteamOS.
+This beta is experimental. The isolated service preview needs validation on SteamOS.
