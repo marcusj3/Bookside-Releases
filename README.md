@@ -17,6 +17,16 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## TPM storage test · alpha.16
+
+1. In **Bookside → Check compatibility**, choose **Create TPM storage shortcut**. The older **Bookside Service** test is separate and can stay installed.
+2. In Desktop Mode, open **Bookside TPM Storage** once. Review the setup prompt and enter your SteamOS sudo password in the terminal if you approve. No Amazon or wallet credentials are involved.
+3. Back in Gaming Mode, select **Check compatibility**. Look for **TPM storage · passed · restart SteamOS and check again**.
+4. Restart SteamOS, then select **Check compatibility** again. Look for **TPM storage · reboot passed · encrypted sample verified**. If it fails, keep the test installed and report just the status line.
+5. To remove this test, open **Bookside TPM Storage** again and approve removal. Do this before uninstalling or downgrading Bookside. Removing the plugin or shortcut alone leaves system files in place.
+
+The approved setup adds a root-owned directory at `/etc/bookside-store-v2`, a systemd socket and a service template. The socket listens locally at boot. A short-lived process under a separate identity verifies a random AES-GCM record with a fresh key protected by the host and TPM2. The process has no network access and returns only a fixed status. Setup may initialize shared systemd keys. Removal leaves those shared keys, previous tests, books and progress alone. This experimental check requires system OpenSSL 3 and tests sample recovery only. It does not enable Audible sign-in or prove that every program running as the gaming user is trustworthy.
+
 ## Native player · alpha.14
 
 When you start a local book, the line below the author shows the chapter title. The progress bar, elapsed time and duration follow that chapter. The 30-second controls can cross chapters and the saved position stays relative to the whole book. Bookside reads the selected download’s cached Unabridged chapters or supported embedded MP4 chapter markers (Nero or QuickTime text). Without usable markers, the title line is hidden and the bar covers the full book.
@@ -29,7 +39,7 @@ Open **Bookside → My Library** in Gaming Mode. Search for a title or author, s
 
 The panel reads files in `~/Audiobooks` and the last local Unabridged library cache. It uses cached authors, small covers and progress when available. A book marked **Not downloaded** has metadata only. Bookside does not fetch books or artwork from Audible. Local progress takes precedence over cached positions.
 
-## Optional isolated service preview
+## Earlier isolated service preview · alpha.12
 
 1. In **Bookside → Check compatibility**, choose **Create service setup shortcut**. This only creates a desktop shortcut. You do not need Native Setup or the local vault.
 2. In Desktop Mode, open **Bookside Service**. Review the setup prompt. If you approve, enter your SteamOS administrator password only in the system sudo prompt in Konsole. No Amazon sign-in is involved.
