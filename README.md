@@ -13,7 +13,7 @@ https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
 
 ## Update from Bookside
 
-Close the audio player and select **Bookside → Check for updates**. If a newer beta is available, review the version in Decky's confirmation dialog. You can cancel. Checks happen only when requested. If your Decky version does not support the prompt, use the installation URL again.
+Starting in alpha.15, select **Bookside → Check for updates** while listening. This checks signed version information only. If a newer beta is available, stop offline playback or close Unabridged when ready. Select **Install** beside the offered version to download and verify the ZIP, then review Decky’s confirmation prompt. Pausing alone keeps the player running. On alpha.14 and earlier, stop playback before checking. If your Decky version does not support the prompt, use the installation URL again.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
