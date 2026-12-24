@@ -1,6 +1,6 @@
 # Bookside beta for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B and M4A files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata. No Audible downloads are included.
+An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata. No Audible downloads are included.
 
 ## Install in Gaming Mode
 
@@ -16,6 +16,20 @@ https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
 Starting in alpha.15, select **Bookside → Check for updates** while listening. This checks signed version information only. If a newer beta is available, stop offline playback or close Unabridged when ready. Select **Install** beside the offered version to download and verify the ZIP, then review Decky’s confirmation prompt. Pausing alone keeps the player running. On alpha.14 and earlier, stop playback before checking. If your Decky version does not support the prompt, use the installation URL again.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
+
+## Automatic local matching · alpha.23
+
+Open **My Library** or press **Refresh** after adding compatible audio files. Bookside scans these folders and their subfolders up to ten levels deep, with a combined limit of 30,000 directories and audio files.
+
+- `~/Music/Libation/Books`
+- `~/Audiobooks`
+- `~/Libation/Books`
+
+The scan reads file names and sizes. It skips hidden files, symlinks, empty files and common temporary names. Let a write finish before refreshing. Bookside does not launch Libation, change audio files, or monitor the folders in the background.
+
+A bracketed Audible product ID (ASIN) in the file name or its book folder takes priority. A file named with just the ID also works. Without an ID, the title must match one library title and one file after case and whitespace normalization. Existing Unabridged downloads take priority for the same ID. Ambiguous files and separate chapter tracks can appear as individual local items. There is no automatic stitching of tracks. Keep file names and folders stable to retain local bookmarks.
+
+**Refresh Audible** fetches the latest library metadata for matching, including after Decky restarts. Local files are still listed without a connection. **Downloaded only** filters for files found on disk. Playback depends on installed codecs. The native player supports compatible M4B, M4A and MP3 files. MP3 uses a whole-file timeline. Embedded MP4 chapters remain supported.
 
 ## Audible US via Libation · alpha.22
 
@@ -63,7 +77,7 @@ Opening My Library or pressing **Refresh** rebuilds a local, in-memory index. Th
 
 Open **Bookside → My Library** in Gaming Mode. Search for a title or author, sort by **Continue listening**, **Title** or **Author**, and turn on **Downloaded only** for offline playback. Select a playable book to start or resume. Stop playback before switching titles. Use **Refresh** after adding books. No service setup is required.
 
-The panel reads files in `~/Audiobooks` and the last local Unabridged library cache. It uses cached authors, small covers and progress when available. A book marked **Not downloaded** has metadata only. Bookside does not fetch books or artwork from Audible. Local progress takes precedence over cached positions.
+The panel reads the three local audiobook folders and the last local Unabridged library cache. It uses cached authors, small covers and progress when available. A book marked **Not downloaded** has metadata only. Bookside does not fetch books or artwork from Audible. Local progress takes precedence over cached positions.
 
 ## Earlier isolated service preview · alpha.12
 
@@ -86,6 +100,6 @@ The backend uses systemd-creds with the current user, host and TPM2. Only recogn
 
 ## Playback
 
-Put your playable M4B or M4A files directly in `~/Audiobooks`. Select a title in **My Library**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
+Put your playable M4B, M4A or MP3 files in `~/Audiobooks`. Select a title in **My Library**. Requires compatible GStreamer audio plugins. Bookside can also list compatible completed downloads in the local Unabridged cache. Progress is local. The optional Native Setup installs a separate third-party app and is unnecessary for standalone playback.
 
 This beta is experimental. The library panel still needs testing on SteamOS.
