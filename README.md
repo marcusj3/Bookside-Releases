@@ -17,6 +17,20 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Import from Audible · alpha.18
+
+This is a manual, local snapshot of titles and authors. Bookside never signs in, reads browser cookies or downloads audio. The English parser expects a title line followed by a “By:” or “Written by:” line. Check the preview for missing or incorrect titles.
+
+1. In Decky choose **Bookside → My Library → Import from Audible → Create Desktop import page**.
+2. In Desktop Mode open **Bookside Import 18.html** in your browser. Choose **Try sample** to test without signing in, or **Open Audible library** for the US site. For other regions open your usual Audible library. Sign in only on Audible or Amazon.
+3. Copy selected book rows and paste into the local preview. Repeat for other pages. Review the list, remove any unwanted entries and choose **Save for Decky**. Save to the Legion’s **Downloads** folder with the suggested filename. Up to 1,000 titles are supported.
+4. Back in Bookside, choose **My Library → Import from Audible → Preview latest download**. Check the count and sample, then confirm. Return to My Library with **Downloaded only** off. Imported titles without matching local books are read-only. A later import replaces the previous imported list after confirmation. Keep all desired pages in the same preview.
+5. Delete the downloaded JSON when done. To remove the saved list choose **Review saved list → Confirm removal**. This leaves audio, bookmarks and downloaded JSON files alone.
+
+The plain-text download and owner-only local copy at `$XDG_DATA_HOME/bookside/imported-titles-v1.json` contain reading history. They are independent of the TPM test and visible to programs with your user permissions. Only paste book rows. Your system may retain clipboard history. No browser extension, background sync or new service is required.
+
+My Library can also show an existing single-market audible-rs v1 JSON library export as an optional, separate read-only view if you place it at `~/Audiobooks/Bookside-library.json`. No third-party client is included. Never place an authentication file there.
+
 ## TPM storage test · alpha.16
 
 1. In **Bookside → Check compatibility**, choose **Create TPM storage shortcut**. The older **Bookside Service** test is separate and can stay installed.
