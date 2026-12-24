@@ -17,13 +17,13 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
-## Libation compatibility test · alpha.20
+## Libation key delivery test · alpha.21
 
-Select **Bookside → Check compatibility → Create Libation test shortcut**. In Desktop Mode, close games and open **Bookside Libation Test**. Approve the verified 64 MB GitHub download and enter your SteamOS sudo password at the terminal prompt. Never enter an Amazon password. Report only the final L code.
+Open **Bookside Libation Test** in Desktop Mode. If needed, create the shortcut in **Bookside → Check compatibility**. Close games first. Confirm the 64 MB download and enter only the SteamOS sudo password at the terminal prompt.
 
-This optional x86-64 test checks the [Libation 14.3.4](https://github.com/LibationOrg/Libation/releases/tag/v14.3.4) package digest before requesting administrator approval. A transient systemd service under a separate identity verifies a new host+TPM2 sealed sample, runs the CLI offline with an empty temporary profile and checks an anonymous JSON export. No installer runs, and the desktop shortcut can be deleted after testing. The test uses RAM and may take a few minutes.
+After verifying the [Libation 14.3.4 package](https://github.com/LibationOrg/Libation/releases/tag/v14.3.4), Bookside seals a new disposable key with host+TPM2. Two temporary offline services use separate empty profiles and the same sealed key. Only the temporary key file path is passed to Libation via [its supported setting](https://github.com/LibationOrg/Libation/blob/v14.3.4/Source/AudibleUtilities/IdentityTokenStorageWiring.cs). Each launch checks for a read event during the account check, an empty in-memory export and no fallback master key in the temporary working tree.
 
-**L0** means the empty profile and export passed. It does not test sign-in, credential rotation, real library sync or downloads. No existing Bookside vault or Unabridged session is used.
+**L0** verifies these checks across two service starts in one boot. It does not verify token encryption, refresh, sign-in, library sync or reboot persistence. No existing vault or account is used. Only the shortcut remains after normal cleanup.
 
 ## Sample cleanup · alpha.19
 
