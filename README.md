@@ -17,19 +17,13 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
-## Import from Audible · alpha.18
+## Sample cleanup · alpha.19
 
-This is a manual, local snapshot of titles and authors. Bookside never signs in, reads browser cookies or downloads audio. The English parser expects a title line followed by a “By:” or “Written by:” line. Check the preview for missing or incorrect titles.
+My Library now shows local audio files and cached Unabridged titles. Manual import and export views have been removed. Refresh scans local storage only.
 
-1. In Decky choose **Bookside → My Library → Import from Audible → Create Desktop import page**.
-2. In Desktop Mode open **Bookside Import 18.html** in your browser. Choose **Try sample** to test without signing in, or **Open Audible library** for the US site. For other regions open your usual Audible library. Sign in only on Audible or Amazon.
-3. Copy selected book rows and paste into the local preview. Repeat for other pages. Review the list, remove any unwanted entries and choose **Save for Decky**. Save to the Legion’s **Downloads** folder with the suggested filename. Up to 1,000 titles are supported.
-4. Back in Bookside, choose **My Library → Import from Audible → Preview latest download**. Check the count and sample, then confirm. Return to My Library with **Downloaded only** off. Imported titles without matching local books are read-only. A later import replaces the previous imported list after confirmation. Keep all desired pages in the same preview.
-5. Delete the downloaded JSON when done. To remove the saved list choose **Review saved list → Confirm removal**. This leaves audio, bookmarks and downloaded JSON files alone.
+To delete the alpha.18 examples, open **Bookside → My Library → Remove sample books**. This action appears only if the saved Bookside list contains *Midnight on the Ferry* by Ana Sol or *Signal Hill* by François Bell. It removes just those exact pairs and disappears after success. A list containing only the examples is deleted. Any other rows stay in the original file, outside My Library.
 
-The plain-text download and owner-only local copy at `$XDG_DATA_HOME/bookside/imported-titles-v1.json` contain reading history. They are independent of the TPM test and visible to programs with your user permissions. Only paste book rows. Your system may retain clipboard history. No browser extension, background sync or new service is required.
-
-My Library can also show an existing single-market audible-rs v1 JSON library export as an optional, separate read-only view if you place it at `~/Audiobooks/Bookside-library.json`. No third-party client is included. Never place an authentication file there.
+The cleanup leaves audio, bookmarks, Unabridged, TPM tests, the Desktop HTML page and any files in Downloads untouched. Old import files can contain plain-text reading history.
 
 ## TPM storage test · alpha.16
 
