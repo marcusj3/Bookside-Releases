@@ -1,6 +1,6 @@
 # Bookside beta for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B and M4A files. This repository publishes the packaged beta and signed update metadata. It does not provide Audible login or downloads.
+An unofficial SteamOS audiobook player for local M4B and M4A files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata. No Audible downloads are included.
 
 ## Install in Gaming Mode
 
@@ -17,13 +17,23 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
-## Libation key delivery test · alpha.21
+## Audible US via Libation · alpha.22
 
-Open **Bookside Libation Test** in Desktop Mode. If needed, create the shortcut in **Bookside → Check compatibility**. Close games first. Confirm the 64 MB download and enter only the SteamOS sudo password at the terminal prompt.
+Optional beta for one US account on x86-64 SteamOS. This uses the third-party [Libation 14.3.4 CLI](https://github.com/LibationOrg/Libation/releases/tag/v14.3.4). It has been tested with synthetic accounts and simulated scans. Live authorization and service installation on the Legion are unverified.
 
-After verifying the [Libation 14.3.4 package](https://github.com/LibationOrg/Libation/releases/tag/v14.3.4), Bookside seals a new disposable key with host+TPM2. Two temporary offline services use separate empty profiles and the same sealed key. Only the temporary key file path is passed to Libation via [its supported setting](https://github.com/LibationOrg/Libation/blob/v14.3.4/Source/AudibleUtilities/IdentityTokenStorageWiring.cs). Each launch checks for a read event during the account check, an empty in-memory export and no fallback master key in the temporary working tree.
+1. In Bookside select **Check compatibility → Create Audible US shortcut**. In Desktop Mode open **Bookside Audible US**. Close games before setup.
+2. Disable clipboard history, clipboard sync and screen sharing. If you cannot disable them, cancel. Review the installer prompt. The shortcut verifies a 64 MB package, requests SteamOS sudo approval and creates a separate service identity and host+TPM2 sealed key.
+3. Enter your Audible US email in the terminal when asked. Follow Libation's printed link in a private browser window and check the Amazon domain. Only enter your Amazon password and verification codes on Amazon's HTTPS page.
+4. Follow the [external sign-in instructions](https://getlibation.com/docs/advanced/command-line-interface). Copy the final browser address directly into Libation's **Paste URL** prompt once. Treat the address like a password. Never send it to anyone. Clear the clipboard, close the private window and terminal, then restore clipboard history if desired.
+5. In Gaming Mode open **Bookside → My Library → Refresh Audible**. Leave the panel open during the scan. **Refresh** remains local. No scheduled scans run. Only files already on the device can play. New listings do not download books or synchronize progress.
 
-**L0** verifies these checks across two service starts in one boot. It does not verify token encryption, refresh, sign-in, library sync or reboot persistence. No existing vault or account is used. Only the shortcut remains after normal cleanup.
+The login email may appear in a local process listing and the sensitive return address can be visible on screen. Clipboard settings are user-controlled. The isolated worker supplies Libation with a temporary key file path. It checks encryption flags on persisted token fields. Some account metadata, including email, is not encrypted within the service-only profile. The TPM does not protect against an administrator or a compromised active session. Other software under the gaming account can request library metadata while the socket is enabled.
+
+The worker retains the account file under the systemd state directory for `bookside-us-v1`. It stores the sealed key and worker under `/etc/bookside-us-v1` and the verified runtime archive under `/home/.bookside-us-v1`. Runtime extraction, CLI logs, the library database and the raw export are temporary. The plugin holds refreshed titles, authors, durations and product IDs in memory until restart. It combines these with local titles and matches existing downloads by product ID. A failed scan can leave the previous view in place. A successful scan does not guarantee a complete listing.
+
+**Remove the service**
+
+Before uninstalling Bookside, reopen **Bookside Audible US** and select removal. This stops the socket and removes the service files, sealed key, local session and runtime. Delete the desktop shortcut separately. Local removal does not revoke Amazon device registration. Use Amazon's account settings for that. If setup fails, report the US code only. Do not send terminal screenshots, browser addresses or logs.
 
 ## Sample cleanup · alpha.19
 
