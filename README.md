@@ -17,6 +17,16 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Optional TPM reboot test
+
+1. Select **Test TPM encryption**. Bookside generates a disposable random sample with a boot marker. It requests user-scoped host + TPM2 protection from systemd-creds and accepts only known user-scoped host + TPM2 format IDs after successful decryption and comparison.
+2. Once the first round trip passes, restart SteamOS. Sleep, restarting Steam or reloading Decky will not count.
+3. Select **Verify TPM after restart**. Bookside checks the format, decrypts the stored sample, compares its digest and checks that the boot changed. Success removes the file. If verification fails, retry or use **Discard TPM test**.
+
+The only Bookside data kept between boots is a private file containing the encrypted sample and a digest at `$XDG_DATA_HOME/bookside/tpm-test-v1` (normally `~/.local/share/bookside/tpm-test-v1`). No Audible data, passwords or wallet entries are involved. SteamOS may initialize shared host or TPM key material on first use. Bookside never resets the TPM or removes system keys.
+
+This tests systemd's reported credential format and round-trip behavior on a trusted OS. It is not remote attestation. It does not establish isolation from other apps running as your SteamOS user. Software-only and unrecognized formats fail the test. See [systemd-creds](https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html) and the [systemd credential format constants](https://github.com/systemd/systemd/blob/main/src/shared/creds-util.h).
+
 ## TPM availability
 
 Open **Audit wallet security**. No restart is needed for the first four lines. Bookside reads Linux TPM version metadata, checks permissions on the resource manager device, asks systemd to report TPM support and checks the available systemd-creds command options. The check never opens the TPM device directly, creates keys, requests credentials or changes settings.
