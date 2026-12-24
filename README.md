@@ -19,7 +19,7 @@ The first installation relies on HTTPS and your trust in this repository. Subseq
 
 ## Optional storage test
 
-**Check compatibility** stays read-only. **Test secure storage** can start KDE's existing ksecretd service as a transient user unit. It may keep running for the rest of the session. No startup setting is changed. If the default Secret Service wallet is already unlocked, Bookside uses secret-tool to store and read a random test value, attempts to delete only that entry, then checks for its absence. If cleanup cannot be confirmed, a harmless entry named **Bookside storage test** may remain. The test never needs an Audible login. Success confirms a working round trip only. It cannot establish encryption at rest, app isolation or which provider owns Secret Service.
+**Check compatibility** stays read-only. **Test secure storage** can start KDE's existing ksecretd service as a transient user unit. It may keep running for the rest of the session. No startup setting is changed. If the default wallet is locked, the system wallet provider may ask you to unlock it. Cancel if unsure. Bookside never asks for a password. The test stops after a cancelled or timed-out request. Dismiss any late dialog. Unlocking may leave your wallet open to other applications until it locks again. Once the default wallet reports unlocked, Bookside uses secret-tool to store and read a random test value, attempts to delete only that entry, then checks for its absence. If cleanup cannot be confirmed, a harmless entry named **Bookside storage test** may remain. The test never needs an Audible login. Success confirms a working round trip only. It cannot establish encryption at rest, app isolation or which provider owns Secret Service.
 
 ## Playback
 
