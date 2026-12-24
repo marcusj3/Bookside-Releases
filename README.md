@@ -17,6 +17,12 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## TPM availability
+
+Open **Audit wallet security**. No restart is needed for the first four lines. Bookside reads Linux TPM version metadata, checks permissions on the resource manager device, asks systemd to report TPM support and checks the available systemd-creds command options. The check never opens the TPM device directly, creates keys, requests credentials or changes settings.
+
+Direct access can be restricted even when a system service can use the TPM. These checks cannot establish that a vault is protected, that sealing works or that other applications running under the same SteamOS account are isolated. This build does not store account tokens.
+
 ## Read-only wallet audit
 
 Restart SteamOS after updating. Open **Bookside → Audit wallet security** before testing storage. Bookside samples the default lock flag once when the plugin loads, keeps the result in memory and shows elapsed time since boot at that moment. Reloading the plugin takes a new sample. Inactive means there was no running Secret Service, so the lock state is unknown.
