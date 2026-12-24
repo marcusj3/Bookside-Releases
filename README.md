@@ -17,6 +17,14 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Libation compatibility test · alpha.20
+
+Select **Bookside → Check compatibility → Create Libation test shortcut**. In Desktop Mode, close games and open **Bookside Libation Test**. Approve the verified 64 MB GitHub download and enter your SteamOS sudo password at the terminal prompt. Never enter an Amazon password. Report only the final L code.
+
+This optional x86-64 test checks the [Libation 14.3.4](https://github.com/LibationOrg/Libation/releases/tag/v14.3.4) package digest before requesting administrator approval. A transient systemd service under a separate identity verifies a new host+TPM2 sealed sample, runs the CLI offline with an empty temporary profile and checks an anonymous JSON export. No installer runs, and the desktop shortcut can be deleted after testing. The test uses RAM and may take a few minutes.
+
+**L0** means the empty profile and export passed. It does not test sign-in, credential rotation, real library sync or downloads. No existing Bookside vault or Unabridged session is used.
+
 ## Sample cleanup · alpha.19
 
 My Library now shows local audio files and cached Unabridged titles. Manual import and export views have been removed. Refresh scans local storage only.
