@@ -17,7 +17,13 @@ Close the audio player and select **Bookside → Check for updates**. If a newer
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
-## My Library · alpha.13
+## Native player · alpha.14
+
+When you start a local book, the line below the author shows the chapter title. The progress bar, elapsed time and duration follow that chapter. The 30-second controls can cross chapters and the saved position stays relative to the whole book. Bookside reads the selected download’s cached Unabridged chapters or supported embedded MP4 chapter markers (Nero or QuickTime text). Without usable markers, the title line is hidden and the bar covers the full book.
+
+## My Library
+
+Opening My Library or pressing **Refresh** rebuilds a local, in-memory index. The last scan time refers to files on this device. There is no background sync or additional on-disk library database. Bookside uses SQLite when available and an in-memory list otherwise.
 
 Open **Bookside → My Library** in Gaming Mode. Search for a title or author, sort by **Continue listening**, **Title** or **Author**, and turn on **Downloaded only** for offline playback. Select a playable book to start or resume. Stop playback before switching titles. Use **Refresh** after adding books. No service setup is required.
 
