@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## White row and black trash icon · alpha.62
+
+The white background behind a downloaded book stopped short of the remove button, which sat transparent with a gray icon on the dark row. The remove button now carries the same fill as the book card, the two run flush across the full row with no gap, and the trash icon is near-black for contrast on the light background. Plugin update only; the service is unchanged.
+
 ## Removal explains itself · alpha.61
 
 While any player is open, even paused, the remove and download buttons did nothing, with no message: the buttons were silently disabled and the guard returned without a word. The buttons now respond while a player is open: removal opens its confirmation with the reason shown and Move to Trash held until playback stops, and a download attempt says to stop or close the player first. Plugin update only; the service is unchanged.
