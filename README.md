@@ -1,6 +1,6 @@
 # Bookside beta for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata. No Audible downloads are included.
+An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata and one-way progress sync. No Audible downloads are included.
 
 ## Install in Gaming Mode
 
@@ -16,6 +16,21 @@ https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
 Starting in alpha.15, select **Bookside → Check for updates** while listening. This checks signed version information only. If a newer beta is available, stop offline playback or close Unabridged when ready. Select **Install** beside the offered version to download and verify the ZIP, then review Decky’s confirmation prompt. Pausing alone keeps the player running. On alpha.14 and earlier, stop playback before checking. If your Decky version does not support the prompt, use the installation URL again.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
+
+## Audible US progress handoff · alpha.30
+
+Experimental, off by default. This sends a local listening position to Audible. It does not pull the phone’s position into Bookside. Live sync still needs testing on SteamOS.
+
+1. Stop playback and install the beta. If you already use **Refresh Audible**, keep your existing service. Otherwise complete **Audible US via Libation** below first.
+2. In Desktop Mode, open **Bookside Audible US** and choose **Enable automatic Audible progress sync**. Approve the service update with your SteamOS sudo password. It retains the current TPM key and sign-in. If you need the shortcut, use **Bookside → Check compatibility → Create Audible US shortcut**.
+3. Back in Gaming Mode, select **My Library → Refresh Audible**. Start a full book with a matching Audible ID in its filename or book folder. Title-only matches remain local. Look for **Audible · sync on pause or stop**.
+4. Play past your previous phone position. Pause using Decky or your headphones, or stop the book. Wait for **Audible · position confirmed** before opening that title on your phone. Check the phone’s player position. Avoid simultaneous playback on both devices.
+
+The worker saves your local bookmark first. The isolated US service checks library membership, content ID, runtime and current cloud position. It skips writes when Audible is further ahead or reports a change since local playback started or resumed. A second cloud read verifies the absolute book position in milliseconds. The read and write are separate operations, so a simultaneous phone update can still race. Incorrect device time, a different edition or an unavailable service can prevent sync. Finishing a book does not send a reset to zero.
+
+There is no periodic sync process. Failed requests can retry on pause, stop or a successful **Refresh Audible** in the same plugin session. Pending requests are held in memory. Local bookmarks survive restarting. An unconfirmed write means Bookside could not verify the new position.
+
+The service uses Libation’s account libraries and an unofficial Audible interface. Its local socket accepts a fixed book ID, position, duration and playback start time. Apps running under the same SteamOS user can request position updates while enabled. The service returns a result status to Decky. To disable future writes, stop playback and choose **Turn off Audible progress sync** in the same Desktop shortcut. Disabling does not reverse previous writes.
 
 ## Headphone seek test · alpha.29
 
@@ -75,7 +90,7 @@ Optional beta for one US account on x86-64 SteamOS. This uses the third-party [L
 2. Disable clipboard history, clipboard sync and screen sharing. If you cannot disable them, cancel. Review the installer prompt. The shortcut verifies a 64 MB package, requests SteamOS sudo approval and creates a separate service identity and host+TPM2 sealed key.
 3. Enter your Audible US email in the terminal when asked. Follow Libation's printed link in a private browser window and check the Amazon domain. Only enter your Amazon password and verification codes on Amazon's HTTPS page.
 4. Follow the [external sign-in instructions](https://getlibation.com/docs/advanced/command-line-interface). Copy the final browser address directly into Libation's **Paste URL** prompt once. Treat the address like a password. Never send it to anyone. Clear the clipboard, close the private window and terminal, then restore clipboard history if desired.
-5. In Gaming Mode open **Bookside → My Library → Refresh Audible**. Leave the panel open during the scan. **Refresh** remains local. No scheduled scans run. Only files already on the device can play. New listings do not download books or synchronize progress.
+5. In Gaming Mode open **Bookside → My Library → Refresh Audible**. Leave the panel open during the scan. **Refresh** remains local. No scheduled scans run. Only files already on the device can play. New listings do not download books. Refresh can retry previously failed position updates when sync is enabled.
 
 The login email may appear in a local process listing and the sensitive return address can be visible on screen. Clipboard settings are user-controlled. The isolated worker supplies Libation with a temporary key file path. It checks encryption flags on persisted token fields. Some account metadata, including email, is not encrypted within the service-only profile. The TPM does not protect against an administrator or a compromised active session. Other software under the gaming account can request library metadata while the socket is enabled.
 
@@ -109,7 +124,7 @@ When you start a local book, the line below the author shows the chapter title. 
 
 ## My Library
 
-Opening My Library or pressing **Refresh** rebuilds a local, in-memory index. The last scan time refers to files on this device. There is no background sync or additional on-disk library database. Bookside uses SQLite when available and an in-memory list otherwise.
+Opening My Library or pressing **Refresh** rebuilds a local, in-memory index. The last scan time refers to files on this device. There are no periodic scans or additional on-disk library databases. Bookside uses SQLite when available and an in-memory list otherwise.
 
 Open **Bookside → My Library** in Gaming Mode. Search for a title or author, sort by **Continue listening**, **Title** or **Author**, and turn on **Downloaded only** for offline playback. Select a playable book to start or resume. Stop playback before switching titles. Use **Refresh** after adding books. No service setup is required.
 
