@@ -1,6 +1,6 @@
 # Bookside beta for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata and one-way progress sync. No Audible downloads are included.
+An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata and two-way progress sync. No Audible downloads are included.
 
 ## Install in Gaming Mode
 
@@ -17,26 +17,16 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
-## Progress sync compatibility · alpha.31
+## Two-way Audible US sync · alpha.32
 
-After updating in Decky, stop playback and open **Bookside Audible US** in Desktop Mode. Select **Update Audible progress sync** and approve the SteamOS administrator prompt. This replaces the isolated worker and helper in place, preserving the TPM key and account. If sync has never been enabled, choose **Enable automatic Audible progress sync** instead.
+1. Stop the player and install the beta through Decky. In Desktop Mode, open **Bookside Audible US → Update Audible progress sync** and approve the SteamOS administrator prompt. This updates the isolated service in place and keeps the current sign-in and TPM key. For first-time setup, follow **Audible US via Libation** below, then reopen the shortcut and choose **Enable automatic Audible progress sync**.
+2. Pause your book on your phone and give Audible time to sync. Back in Gaming Mode, open the same downloaded title in **My Library**. Use **Refresh Audible** if you need to restore a missing ID match. The library list shows local progress until you open the book.
+3. Bookside checks the cloud once at playback start. The most recently updated bookmark wins, even after a rewind. Ties keep your local position. Look for **Audible · resumed from cloud** when the phone wins. If the book is already paused on the Legion, stop it and reopen it to check again.
+4. Pause or stop on the Legion and wait for **Audible · position confirmed** before resuming on your phone. An intentional local rewind can replace a position further ahead after a successful cloud lookup. The helper checks again for concurrent changes before writing. The check and write are separate, so avoid playing on both devices at once.
 
-Return to Gaming Mode, start a matched local book, play beyond the previous phone position and pause. Wait for **Audible · position confirmed**. The update supports Audible timestamps with or without a time zone and recognizes whole-second book durations when milliseconds are missing. Ambiguous positions still block writes. If sync fails, share only the short P-code shown in Bookside. No account details, request data or logs are needed.
+Sync is optional. Bookside requires an explicit matching Audible ID, a verified library entry and a compatible recording duration. Title-only matches stay local. The cloud check waits up to 12 seconds. If offline or unable to verify a position, the player resumes locally. Without a verified read the upload retains the previous protection against moving Audible backward. Failed uploads can retry on pause, stop or a successful **Refresh Audible** in the same plugin session. Pending retries are in memory. Local bookmarks survive restart. Accurate device time matters. Finishing a book does not upload a reset to zero.
 
-## Audible US progress handoff · alpha.30
-
-Experimental, off by default. This sends a local listening position to Audible. It does not pull the phone’s position into Bookside. Live sync still needs testing on SteamOS.
-
-1. Stop playback and install the beta. If you already use **Refresh Audible**, keep your existing service. Otherwise complete **Audible US via Libation** below first.
-2. In Desktop Mode, open **Bookside Audible US** and choose **Enable automatic Audible progress sync**. Approve the service update with your SteamOS sudo password. It retains the current TPM key and sign-in. If you need the shortcut, use **Bookside → Check compatibility → Create Audible US shortcut**.
-3. Back in Gaming Mode, select **My Library → Refresh Audible**. Start a full book with a matching Audible ID in its filename or book folder. Title-only matches remain local. Look for **Audible · sync on pause or stop**.
-4. Play past your previous phone position. Pause using Decky or your headphones, or stop the book. Wait for **Audible · position confirmed** before opening that title on your phone. Check the phone’s player position. Avoid simultaneous playback on both devices.
-
-The worker saves your local bookmark first. The isolated US service checks library membership, content ID, runtime and current cloud position. It skips writes when Audible is further ahead or reports a change since local playback started or resumed. A second cloud read verifies the absolute book position in milliseconds. The read and write are separate operations, so a simultaneous phone update can still race. Incorrect device time, a different edition or an unavailable service can prevent sync. Finishing a book does not send a reset to zero.
-
-There is no periodic sync process. Failed requests can retry on pause, stop or a successful **Refresh Audible** in the same plugin session. Pending requests are held in memory. Local bookmarks survive restarting. An unconfirmed write means Bookside could not verify the new position.
-
-The service uses Libation’s account libraries and an unofficial Audible interface. Its local socket accepts a fixed book ID, position, duration and playback start time. Apps running under the same SteamOS user can request position updates while enabled. The service returns a result status to Decky. To disable future writes, stop playback and choose **Turn off Audible progress sync** in the same Desktop shortcut. Disabling does not reverse previous writes.
+The isolated service uses Libation’s account libraries and an unofficial Audible interface. For progress reads it returns only position, duration and update time. Writes return a status. Other apps under your SteamOS user can request progress reads and writes while enabled. No continuous cloud polling runs. To disable, stop playback and choose **Turn off Audible progress sync** in the same Desktop shortcut. This does not undo previous writes. For a failed sync, share only the short P-code.
 
 ## Headphone seek test · alpha.29
 
