@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Bluetooth bridge auto-start · alpha.27
+
+If **Test Bluetooth bridge** gets your headphones working, open a local book, select **Check compatibility** and enable **Auto-start Bluetooth bridge**. Bookside remembers this choice and tries the bridge immediately and on future local playback sessions. Keep **Play as toggle** enabled if your headphones always send Play.
+
+Auto-start is off by default. Bookside only launches the installed mpris-proxy after its media controls register and the bridge appears idle. Pausing keeps the bridge available. Stopping the book, unloading Bookside or disabling auto-start closes the bridge Bookside started. Existing external bridges are left alone. The bridge can forward commands to other players. No SteamOS startup settings change.
+
 ## Play as toggle · alpha.26
 
 If each headset press registers as Play even while a book is playing, start a local book, open **Check compatibility** and enable **Play as toggle**. Close Quick Access and press once to pause, again to resume. The setting is off by default and applies immediately across local books until switched off.
