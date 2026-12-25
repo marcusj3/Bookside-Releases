@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## The reply the panel threw away · alpha.51
+
+Every spoken service answer to a download — busy, download, scan, protected — was sent without the trailing newline the panel reads until, so the panel hit the connection's end first and reported every answered error as a closed request. The panel now accepts a reply the service finished without the newline, and the service adds it for future runs. Library refresh reads to the end of the stream, which is why it always worked. A real-socket test covers the panel side. Plugin update only; the service does not need to be reinstalled.
+
 ## Widevine decryption for downloads · alpha.50
 
 The alpha.48 downloads exposed the last layer: Libation downloaded the book fully but left it encrypted, because newer Audible titles are delivered as xHE-AAC with Widevine DRM, and Libation only decrypts that when Use Widevine DRM is enabled. The service's download profile now enables Widevine and requests the xHE-AAC stereo codec, so those titles decrypt to playable M4B. Titles that require hardware-backed DRM (Dolby Atmos and spatial audio) still cannot be decrypted by any desktop software and will keep reporting as protected. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect.
