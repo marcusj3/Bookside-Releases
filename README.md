@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download diagnostics in the panel · alpha.43
+
+**Check compatibility** now ends with four download lines instead of two, so diagnosing a download problem no longer requires a Desktop Mode terminal. The service worker's release is identified directly, telling you when it is current or naming the alpha it came from with reinstall advice. A live line shows whether a Libation service task is running, which is what blocks new requests while an earlier download is still finishing server-side. The service's time window and the writable storage line remain. This update changes the plugin only; the service does not need to be reinstalled.
+
 ## Busy service answers clearly · alpha.42
 
 A download request that arrived while another Libation task was still running used to close the service connection without any reply, which the panel reported as an unexplained service closure. The service now answers with a busy code, and the panel says a Libation task is already running and to wait a few minutes, then **Refresh Audible** and check whether the book appeared in My Library. This also covers the case where an earlier download is still finishing server-side after the panel stopped waiting: the file can still land in Music/Libation/Books, so refresh before pressing again. One service reinstall is needed for the new worker.
