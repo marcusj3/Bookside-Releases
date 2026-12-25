@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Removal explains itself · alpha.61
+
+While any player is open, even paused, the remove and download buttons did nothing, with no message: the buttons were silently disabled and the guard returned without a word. The buttons now respond while a player is open: removal opens its confirmation with the reason shown and Move to Trash held until playback stops, and a download attempt says to stop or close the player first. Plugin update only; the service is unchanged.
+
 ## Progress bar fill fix · alpha.60
 
 Steam's progress bar takes its position on a zero-to-one-hundred scale, not zero-to-one, so alpha.59's bar was drawn at a fraction of a percent while the byte count and percentage beside it were correct. The bar now fills with the same number the text shows. Plugin update only; the service is unchanged.
