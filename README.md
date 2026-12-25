@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Borderless sync icon · alpha.34
+
+The **Sync now** arrows turn mint green when focused, without a surrounding box. Update through Decky. No service changes are needed.
+
 ## Sync now · alpha.33
 
 If two-way sync already works on alpha.32, update in Decky. No Desktop Mode changes are needed.
