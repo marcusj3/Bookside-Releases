@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Widevine decryption for downloads · alpha.50
+
+The alpha.48 downloads exposed the last layer: Libation downloaded the book fully but left it encrypted, because newer Audible titles are delivered as xHE-AAC with Widevine DRM, and Libation only decrypts that when Use Widevine DRM is enabled. The service's download profile now enables Widevine and requests the xHE-AAC stereo codec, so those titles decrypt to playable M4B. Titles that require hardware-backed DRM (Dolby Atmos and spatial audio) still cannot be decrypted by any desktop software and will keep reporting as protected. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect.
+
 ## Removal whitelist fix · alpha.49
 
 Fixes removal of the Audible US service failing with error US33: alpha.47's worker breadcrumbs added a last-run file to the service's private state directory, which the removal whitelist did not know about, so the tamper check refused every removal and left the service installed. The whitelist now accepts the file and removal cleans it. A regression test covers the private state directory, which earlier tests never reached. Plugin update only; the service worker is unchanged.
