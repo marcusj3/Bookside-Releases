@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download diagnostics · alpha.39
+
+Every download failure now says what went wrong instead of a generic storage, connection and service check. The plugin compares the installed Libation service worker with its own bundled copy, so a download attempt against an older service says to remove and reinstall **Bookside Audible US** in Desktop Mode. Failed connections, interrupted transfers, missing storage space, an existing file and service changes each have their own message, and a download that runs out of time is stopped and reported. **Check compatibility** now ends with two download lines: the service state (not installed, ready, or older version) and whether `Music/Libation/Books` is writable with free space shown.
+
+Updating the plugin through Decky does **not** update the Libation service. If a download says the service is older than the plugin, reopen **Bookside Audible US** in Desktop Mode, choose **Remove service, sealed key and local account**, then install again and **Refresh Audible**.
+
 ## Downloads accept every listed Audible ID · alpha.38
 
 In alpha.37 the download button only worked for titles confirmed by the most recent **Refresh Audible** in the same plugin session, so books listed from the cached Unabridged library were refused with *This title has no confirmed Audible ID to download*. Any listed book with a ten-character Audible ID can now be downloaded. The isolated service scans your account during the download and only liberates a title the signed-in account owns, so an unlicensed book fails with a short explanation instead of a partial file. After a restart, press **Refresh Audible** once before downloading.
