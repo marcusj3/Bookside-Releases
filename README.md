@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Downloads accept every listed Audible ID · alpha.38
+
+In alpha.37 the download button only worked for titles confirmed by the most recent **Refresh Audible** in the same plugin session, so books listed from the cached Unabridged library were refused with *This title has no confirmed Audible ID to download*. Any listed book with a ten-character Audible ID can now be downloaded. The isolated service scans your account during the download and only liberates a title the signed-in account owns, so an unlicensed book fails with a short explanation instead of a partial file. After a restart, press **Refresh Audible** once before downloading.
+
 ## Download from Audible · alpha.37
 
 The download button beside a **Not downloaded** book is now active when the Audible US service is set up. Select it to download that one book through Libation into `~/Music/Libation/Books`. The panel shows a note while the download runs and refreshes My Library when it finishes. The file keeps its Audible ID in brackets, so the usual local matching and playback apply, including the trash icon for removal.
