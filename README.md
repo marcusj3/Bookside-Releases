@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Headphone controls · alpha.24
+
+Start a local book in Bookside’s native player, close Quick Access and use your headphones’ play/pause control. Press again to resume. Pausing keeps controls available. Stopping the player releases them.
+
+Bookside registers with the SteamOS media session over MPRIS and displays “Bookside” as the track title. It does not publish the book title or path. SteamOS decides where Bluetooth commands go. If nothing happens, close other media players and check **Bookside → Check compatibility** while a book is open. **Headphone controls · registered** confirms registration. Bluetooth routing still depends on the headset and Gaming Mode. Decky controls remain available if registration fails.
+
 ## Automatic local matching · alpha.23
 
 Open **My Library** or press **Refresh** after adding compatible audio files. Bookside scans these folders and their subfolders up to ten levels deep, with a combined limit of 30,000 directories and audio files.
