@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Service exit reasons in the panel · alpha.44
+
+When the service closes or interrupts a request, the failure message now includes systemd's own verdict for the service's last run, such as *exit-code*, *oom-kill* or *timeout*, so the cause shows in the panel without a Desktop Mode terminal. **Check compatibility** gains a matching *Service last exit* line after a request has run. Only unit lifecycle verdicts are read; no titles, logs or account data leave the journal.
+
 ## Download diagnostics in the panel · alpha.43
 
 **Check compatibility** now ends with four download lines instead of two, so diagnosing a download problem no longer requires a Desktop Mode terminal. The service worker's release is identified directly, telling you when it is current or naming the alpha it came from with reinstall advice. A live line shows whether a Libation service task is running, which is what blocks new requests while an earlier download is still finishing server-side. The service's time window and the writable storage line remain. This update changes the plugin only; the service does not need to be reinstalled.
