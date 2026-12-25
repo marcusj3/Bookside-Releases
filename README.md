@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download progress bar · alpha.59
+
+Downloads now show a live progress bar instead of a static message. While a download runs, the service publishes the staged byte count every two seconds, the panel polls it on a second lightweight connection that never waits for the run lock, and the bar fills against an estimate computed from the book's length at High quality, showing gigabytes staged, the estimated total and a percentage. Books without a known length show an indeterminate bar with the byte count. The socket accepts a second connection for these polls, and the record the service publishes is deleted with the staging when the run ends. Deploy with the in-place service update.
+
 ## Eight-gigabyte High-quality budget · alpha.58
 
 With 32 GB of RAM, downloads now request High audio quality and the staging budget grows to eight gigabytes: a 7.5 GB RAM-backed mount for the two copies of a book plus the runtime, under an 8 GB service memory ceiling, with the per-file delivery cap raised to 4 GB. A 60-hour book at High quality is about 3.5 GB per copy, so this covers the longest titles in existence at full quality. The mount consumes only live data during a download and releases it when the run ends. Deploy with the in-place service update.
