@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Elapsed time and desktop diagnosis · alpha.45
+
+When a download is closed or interrupted and the panel cannot read the system journal, the failure message now says how many seconds the request ran before the service died, which separates a mid-run kill from an immediate rejection. The **Bookside Audible US** desktop shortcut gains **Diagnose last service runs**, which reads the service's own lifecycle records as the administrator and shows them in a dialog, no terminal needed. Only unit lifecycle verdicts are shown; the service never logs titles or account data. This changes the plugin and installer only; the service does not need to be reinstalled.
+
 ## Service exit reasons in the panel · alpha.44
 
 When the service closes or interrupts a request, the failure message now includes systemd's own verdict for the service's last run, such as *exit-code*, *oom-kill* or *timeout*, so the cause shows in the panel without a Desktop Mode terminal. **Check compatibility** gains a matching *Service last exit* line after a request has run. Only unit lifecycle verdicts are read; no titles, logs or account data leave the journal.
