@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Removal whitelist fix · alpha.49
+
+Fixes removal of the Audible US service failing with error US33: alpha.47's worker breadcrumbs added a last-run file to the service's private state directory, which the removal whitelist did not know about, so the tamper check refused every removal and left the service installed. The whitelist now accepts the file and removal cleans it. A regression test covers the private state directory, which earlier tests never reached. Plugin update only; the service worker is unchanged.
+
 ## Download fix: the pre-created books folder · alpha.48
 
 Fixes the download failure the alpha.47 breadcrumbs exposed: Libation creates the configured books directory the moment any command loads its settings, so the service worker's own folder creation raised FileExistsError and every download died right after the account check. The worker now accepts the already-existing folder. The download test now reproduces Libation's folder creation, a bug this exact shape had shipped since the first download build. Refresh was never affected. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect.
