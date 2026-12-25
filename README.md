@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Six-gigabyte download budget · alpha.57
+
+The alpha.56 run proved the enlarged staging works: the download ran a full minute at roughly two gigabytes before Libation again reported no space, because this title at the default High audio quality needs over three gigabytes per copy and staging holds two copies at once. With 32 GB of RAM available, the service's staging mount rises to 5.5 GB and its memory ceiling to 6 GB, and downloads request Normal quality, Audible's classic audiobook bitrate, which keeps even the longest titles around one to two gigabytes per copy. The per-book delivery cap rises from 512 MB to 2 GB per file so the largest books can reach the library. Deploy with the in-place service update.
+
 ## Staging space fix · alpha.56
 
 Libation's own error line, captured by alpha.55's breadcrumbs, named the final blocker: No space left on device while writing the downloaded book. SteamOS keeps the service's state directory on a small, nearly-full system partition, separate from the 463 GB home partition the panel checks, so both staging locations failed: the 768 MB RAM mount first, then the state directory. Downloads now stage again in the service's private RAM-backed mount, enlarged from 768 MB to 2048 MB, and the service memory ceiling rises from 1536 MB to 2048 MB so large books are not killed mid-decrypt. A tmpfs consumes only what is actually written and releases it when the run ends. Any residue from the earlier state-directory staging is wiped on the next download and on removal. Deploy with the in-place service update.
