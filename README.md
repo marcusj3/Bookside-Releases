@@ -17,11 +17,19 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Sync now · alpha.33
+
+If two-way sync already works on alpha.32, update in Decky. No Desktop Mode changes are needed.
+
+With a matched local audiobook open, select the circular arrows in the upper right of **Native player**. **Sync now** compares the last update times and applies the newer bookmark, even after a rewind. Playback stays paused or playing as it was. Reconnect first after offline listening. If you changed devices, allow time for the phone to sync before pressing the arrows.
+
+When Bookside detects more than five seconds of system sleep during synced playback, it pauses and preserves the bookmark's original time. Select **Sync now** before resuming to pick up changes from your phone.
+
 ## Two-way Audible US sync · alpha.32
 
 1. Stop the player and install the beta through Decky. In Desktop Mode, open **Bookside Audible US → Update Audible progress sync** and approve the SteamOS administrator prompt. This updates the isolated service in place and keeps the current sign-in and TPM key. For first-time setup, follow **Audible US via Libation** below, then reopen the shortcut and choose **Enable automatic Audible progress sync**.
 2. Pause your book on your phone and give Audible time to sync. Back in Gaming Mode, open the same downloaded title in **My Library**. Use **Refresh Audible** if you need to restore a missing ID match. The library list shows local progress until you open the book.
-3. Bookside checks the cloud once at playback start. The most recently updated bookmark wins, even after a rewind. Ties keep your local position. Look for **Audible · resumed from cloud** when the phone wins. If the book is already paused on the Legion, stop it and reopen it to check again.
+3. Bookside checks the cloud once at playback start. The most recently updated bookmark wins, even after a rewind. Ties keep your local position. Look for **Audible · resumed from cloud** when the phone wins. Use **Sync now** to check again while the book is open.
 4. Pause or stop on the Legion and wait for **Audible · position confirmed** before resuming on your phone. An intentional local rewind can replace a position further ahead after a successful cloud lookup. The helper checks again for concurrent changes before writing. The check and write are separate, so avoid playing on both devices at once.
 
 Sync is optional. Bookside requires an explicit matching Audible ID, a verified library entry and a compatible recording duration. Title-only matches stay local. The cloud check waits up to 12 seconds. If offline or unable to verify a position, the player resumes locally. Without a verified read the upload retains the previous protection against moving Audible backward. Failed uploads can retry on pause, stop or a successful **Refresh Audible** in the same plugin session. Pending retries are in memory. Local bookmarks survive restart. Accurate device time matters. Finishing a book does not upload a reset to zero.
