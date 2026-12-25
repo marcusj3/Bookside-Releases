@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Classic decryptable format preferred · alpha.53
+
+Unabridged decrypts the same titles this service could not, because it is a persistent install with one-time device and decryption state on disk, and it requests the classic audio format. The service now keeps Widevine enabled for titles that need it but requests the classic decryptable format by default instead of the xHE-AAC stream, whose decryption needs one-time state the stateless service cannot keep between runs. Deploy with the new in-place service update.
+
 ## In-place service update · alpha.52
 
 The Bookside Audible US desktop shortcut gains Update service in place, keep sign-in: it atomically replaces the service worker, the progress helper and both unit files without removing the sealed key, the session or any settings, then reloads the daemon and restarts the socket. No Libation download and no browser sign-in; one sudo password replaces the full remove-and-reinstall for every future service change. A running service task refuses the update so nothing is interrupted, and both payloads are hash-verified before any file is touched, so a bad update fails closed. The worker itself is unchanged from alpha.51.
