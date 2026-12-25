@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Diagnose dialog fix · alpha.46
+
+Fixes the Diagnose last service runs entry in the Bookside Audible US desktop shortcut, which failed immediately with a generic setup error because the launcher passed the signed script as bytes in a text-mode pipe. The sudo prompt is now announced in the terminal like every other action, waits up to five minutes for the password, and reports its error code if the root side refuses. Plugin update only; the service does not need to be reinstalled.
+
 ## Elapsed time and desktop diagnosis · alpha.45
 
 When a download is closed or interrupted and the panel cannot read the system journal, the failure message now says how many seconds the request ran before the service died, which separates a mid-run kill from an immediate rejection. The **Bookside Audible US** desktop shortcut gains **Diagnose last service runs**, which reads the service's own lifecycle records as the administrator and shows them in a dialog, no terminal needed. Only unit lifecycle verdicts are shown; the service never logs titles or account data. This changes the plugin and installer only; the service does not need to be reinstalled.
