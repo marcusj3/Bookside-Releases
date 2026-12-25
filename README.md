@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Remove a local download · alpha.36
+
+Stop playback and close the player. In **My Library**, choose the trash icon beside a downloaded book. Check the title and choose **Cancel** or **Move to Trash**. This moves the selected audio file, including files you added yourself, to system Trash. Bookside keeps your bookmark and leaves Audible unchanged. A local-only title disappears from the list after removal.
+
+Restore the file from Trash in Desktop Mode and refresh My Library to bring it back. Disk space is reclaimed when you permanently delete the file from Trash. If the system trash command is unavailable, Bookside will not permanently delete the file.
+
 ## My Library · alpha.35
 
 Books marked **Not downloaded** now show a disabled download icon. It is a visual placeholder and does nothing when pressed. Books on your device keep their Play or Resume controls.
