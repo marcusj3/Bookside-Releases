@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download-ready service check · alpha.40
+
+The compatibility line no longer requires the installed Libation service worker to match this plugin byte for byte. It now reports **ready for downloads** whenever the installed worker understands download requests and the service unit allows the longer run, so a service installed from alpha.37 or later keeps working after plugin updates that change unrelated parts of the worker. Only a service from before alpha.37 is reported as older, and a service reinstall in Desktop Mode is still needed once if the check reports an older version.
+
 ## Download diagnostics · alpha.39
 
 Every download failure now says what went wrong instead of a generic storage, connection and service check. The plugin compares the installed Libation service worker with its own bundled copy, so a download attempt against an older service says to remove and reinstall **Bookside Audible US** in Desktop Mode. Failed connections, interrupted transfers, missing storage space, an existing file and service changes each have their own message, and a download that runs out of time is stopped and reported. **Check compatibility** now ends with two download lines: the service state (not installed, ready, or older version) and whether `Music/Libation/Books` is writable with free space shown.
