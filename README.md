@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## In-place service update · alpha.52
+
+The Bookside Audible US desktop shortcut gains Update service in place, keep sign-in: it atomically replaces the service worker, the progress helper and both unit files without removing the sealed key, the session or any settings, then reloads the daemon and restarts the socket. No Libation download and no browser sign-in; one sudo password replaces the full remove-and-reinstall for every future service change. A running service task refuses the update so nothing is interrupted, and both payloads are hash-verified before any file is touched, so a bad update fails closed. The worker itself is unchanged from alpha.51.
+
 ## The reply the panel threw away · alpha.51
 
 Every spoken service answer to a download — busy, download, scan, protected — was sent without the trailing newline the panel reads until, so the panel hit the connection's end first and reported every answered error as a closed request. The panel now accepts a reply the service finished without the newline, and the service adds it for future runs. Library refresh reads to the end of the stream, which is why it always worked. A real-socket test covers the panel side. Plugin update only; the service does not need to be reinstalled.
