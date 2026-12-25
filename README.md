@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Busy service answers clearly · alpha.42
+
+A download request that arrived while another Libation task was still running used to close the service connection without any reply, which the panel reported as an unexplained service closure. The service now answers with a busy code, and the panel says a Libation task is already running and to wait a few minutes, then **Refresh Audible** and check whether the book appeared in My Library. This also covers the case where an earlier download is still finishing server-side after the panel stopped waiting: the file can still land in Music/Libation/Books, so refresh before pressing again. One service reinstall is needed for the new worker.
+
 ## Download protocol fix · alpha.41
 
 Downloads never actually reached Libation: the download command was one character shorter than the fixed request length the service reads, so the first character of the book ID was consumed by the command field and the service rejected the request and closed the connection. On SteamOS the abrupt close also reset the connection, which the panel reported as an interrupted download about a second after pressing the button. The command is now the same length as every other service request, and a new end-to-end test drives the real worker and the real client over a real socket, including a client that pauses mid-stream, so a protocol mismatch can no longer hide behind idealized test data.
