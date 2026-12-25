@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Play as toggle · alpha.26
+
+If each headset press registers as Play even while a book is playing, start a local book, open **Check compatibility** and enable **Play as toggle**. Close Quick Access and press once to pause, again to resume. The setting is off by default and applies immediately across local books until switched off.
+
+This affects Play requests from all MPRIS clients, including other apps. Explicit Pause, PlayPause and Decky controls keep their usual behavior. Diagnostics still show the original command, so **last Play** is expected.
+
 ## Bluetooth diagnostics · alpha.25
 
 With a local book open, select **Check compatibility**. Press your headset play/pause control once with Quick Access closed, then check again. **Media commands this session** counts Play, Pause and PlayPause requests from all MPRIS clients, excluding Decky’s own buttons. It resets when the player closes. A zero count means no such commands reached the player. The other-player count includes idle media apps.
