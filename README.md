@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Worker breadcrumbs · alpha.47
+
+The Libation service worker now records its own progress through every step of a run — request received, lock, account check, scan, download command, files found, response written — plus the line number of any failed safety check, into a private state file that only the Diagnose last service runs dialog can read as the administrator. One download attempt followed by that dialog will now name the exact step where a silent failure happens. No titles or account data are recorded. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect; the previous worker (alpha.42 to 46) is still accepted and shown as its own generation until then.
+
 ## Diagnose dialog fix · alpha.46
 
 Fixes the Diagnose last service runs entry in the Bookside Audible US desktop shortcut, which failed immediately with a generic setup error because the launcher passed the signed script as bytes in a text-mode pipe. The sudo prompt is now announced in the terminal like every other action, waits up to five minutes for the password, and reports its error code if the root side refuses. Plugin update only; the service does not need to be reinstalled.
