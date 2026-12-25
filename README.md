@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Staging space fix · alpha.56
+
+Libation's own error line, captured by alpha.55's breadcrumbs, named the final blocker: No space left on device while writing the downloaded book. SteamOS keeps the service's state directory on a small, nearly-full system partition, separate from the 463 GB home partition the panel checks, so both staging locations failed: the 768 MB RAM mount first, then the state directory. Downloads now stage again in the service's private RAM-backed mount, enlarged from 768 MB to 2048 MB, and the service memory ceiling rises from 1536 MB to 2048 MB so large books are not killed mid-decrypt. A tmpfs consumes only what is actually written and releases it when the run ends. Any residue from the earlier state-directory staging is wiped on the next download and on removal. Deploy with the in-place service update.
+
 ## Libation's own error lines in the record · alpha.55
 
 The alpha.54 run confirmed downloads now stage on disk (the newest run's memory peak fell from about 900 MB to 483 MB) while the decrypt still fails quietly. After each download the worker now copies Libation's last three error log lines into the private breadcrumb record, so the Diagnose last service runs dialog names the exact reason a title refuses to decrypt, straight from Libation. Deploy with the in-place service update.
