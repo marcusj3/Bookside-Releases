@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## My Library · alpha.35
+
+Books marked **Not downloaded** now show a disabled download icon. It is a visual placeholder and does nothing when pressed. Books on your device keep their Play or Resume controls.
+
 ## Borderless sync icon · alpha.34
 
 The **Sync now** arrows turn mint green when focused, without a surrounding box. Update through Decky. No service changes are needed.
