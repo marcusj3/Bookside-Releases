@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download fix: the pre-created books folder · alpha.48
+
+Fixes the download failure the alpha.47 breadcrumbs exposed: Libation creates the configured books directory the moment any command loads its settings, so the service worker's own folder creation raised FileExistsError and every download died right after the account check. The worker now accepts the already-existing folder. The download test now reproduces Libation's folder creation, a bug this exact shape had shipped since the first download build. Refresh was never affected. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect.
+
 ## Worker breadcrumbs · alpha.47
 
 The Libation service worker now records its own progress through every step of a run — request received, lock, account check, scan, download command, files found, response written — plus the line number of any failed safety check, into a private state file that only the Diagnose last service runs dialog can read as the administrator. One download attempt followed by that dialog will now name the exact step where a silent failure happens. No titles or account data are recorded. This changes the service worker, so it needs the Desktop Mode remove and reinstall to take effect; the previous worker (alpha.42 to 46) is still accepted and shown as its own generation until then.
