@@ -1,6 +1,6 @@
 # Bookside beta for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata and two-way progress sync. No Audible downloads are included.
+An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata, two-way progress sync and downloads of books you choose, one at a time.
 
 ## Install in Gaming Mode
 
@@ -16,6 +16,14 @@ https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
 Starting in alpha.15, select **Bookside → Check for updates** while listening. This checks signed version information only. If a newer beta is available, stop offline playback or close Unabridged when ready. Select **Install** beside the offered version to download and verify the ZIP, then review Decky’s confirmation prompt. Pausing alone keeps the player running. On alpha.14 and earlier, stop playback before checking. If your Decky version does not support the prompt, use the installation URL again.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
+
+## Download from Audible · alpha.37
+
+The download button beside a **Not downloaded** book is now active when the Audible US service is set up. Select it to download that one book through Libation into `~/Music/Libation/Books`. The panel shows a note while the download runs and refreshes My Library when it finishes. The file keeps its Audible ID in brackets, so the usual local matching and playback apply, including the trash icon for removal.
+
+**Existing service installs must be updated once.** Open **Bookside Audible US** in Desktop Mode and choose **Remove service, sealed key and local account**, then install again. The service unit now allows a longer run for full-book downloads, so an install from alpha.36 or earlier cannot accept download requests. Your books and bookmarks are not affected by removing the service.
+
+One download runs at a time. Stop playback and close the player first. The isolated service scans your library, requests only the selected title from Audible, and streams the finished audio file back to the plugin, which writes it to your folder. The service itself never writes to your home directory. Books that use protection Libation cannot remove, or that exceed the service's temporary storage cap of about 600 MB, fail with a short explanation instead of a partial file. Progress sync checks pause while a download runs.
 
 ## Remove a local download · alpha.36
 
