@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Headphone seek test · alpha.29
+
+Start a local book away from either end. Check **Check compatibility → Seek requests**, close Quick Access and double-squeeze, holding the second squeeze for two seconds. Release and check the forward count. Repeat with three squeezes, holding the third, and check the back count.
+
+Bookside follows relative Seek requests from any MPRIS controller in steps of up to five seconds each. Repeated requests keep moving the book. A single request produces one step. There is no automatic timer or fixed playback speed. Paused books stay paused. If the counts stay unchanged, check the last media command. Next and Previous still jump 30 seconds. Some headphones and Bluetooth stacks may send those commands or nothing on a hold.
+
 ## Headphone skips · alpha.28
 
 With a local book open, double-squeeze the AirPods stem to skip forward 30 seconds or triple-squeeze to rewind 30 seconds. Bookside treats **Next** and **Previous** from any MPRIS controller as these same jumps within the current book. Paused books stay paused. Single-squeeze behavior and both Bluetooth settings are unchanged.
@@ -37,7 +43,7 @@ This affects Play requests from all MPRIS clients, including other apps. Explici
 
 ## Bluetooth diagnostics · alpha.25
 
-With a local book open, select **Check compatibility**. Press your headset play/pause control once with Quick Access closed, then check again. **Media commands this session** counts Play, Pause, PlayPause, Next and Previous requests from all MPRIS clients, excluding Decky’s own buttons. It resets when the player closes. A zero count means no such commands reached the player. The other-player count includes idle media apps.
+With a local book open, select **Check compatibility**. Press your headset play/pause control once with Quick Access closed, then check again. **Media commands this session** counts Play, Pause, PlayPause, Next, Previous and Seek requests from all MPRIS clients, excluding Decky’s own buttons. It resets when the player closes. A zero count means no such commands reached the player. The other-player count includes idle media apps.
 
 If Bookside is registered and SteamOS has an idle BlueZ mpris-proxy, select **Test Bluetooth bridge**. This temporarily runs the installed proxy for the current book. It can also forward controls to other players. Retry the gesture and check the count again. Stop offline playback to end the test. The plugin leaves existing proxies alone and installs nothing. A missing proxy does not rule out other Bluetooth routing.
 
