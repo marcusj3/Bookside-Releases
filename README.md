@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Eight-gigabyte High-quality budget · alpha.58
+
+With 32 GB of RAM, downloads now request High audio quality and the staging budget grows to eight gigabytes: a 7.5 GB RAM-backed mount for the two copies of a book plus the runtime, under an 8 GB service memory ceiling, with the per-file delivery cap raised to 4 GB. A 60-hour book at High quality is about 3.5 GB per copy, so this covers the longest titles in existence at full quality. The mount consumes only live data during a download and releases it when the run ends. Deploy with the in-place service update.
+
 ## Six-gigabyte download budget · alpha.57
 
 The alpha.56 run proved the enlarged staging works: the download ran a full minute at roughly two gigabytes before Libation again reported no space, because this title at the default High audio quality needs over three gigabytes per copy and staging holds two copies at once. With 32 GB of RAM available, the service's staging mount rises to 5.5 GB and its memory ceiling to 6 GB, and downloads request Normal quality, Audible's classic audiobook bitrate, which keeps even the longest titles around one to two gigabytes per copy. The per-book delivery cap rises from 512 MB to 2 GB per file so the largest books can reach the library. Deploy with the in-place service update.
