@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Progress sync compatibility · alpha.31
+
+After updating in Decky, stop playback and open **Bookside Audible US** in Desktop Mode. Select **Update Audible progress sync** and approve the SteamOS administrator prompt. This replaces the isolated worker and helper in place, preserving the TPM key and account. If sync has never been enabled, choose **Enable automatic Audible progress sync** instead.
+
+Return to Gaming Mode, start a matched local book, play beyond the previous phone position and pause. Wait for **Audible · position confirmed**. The update supports Audible timestamps with or without a time zone and recognizes whole-second book durations when milliseconds are missing. Ambiguous positions still block writes. If sync fails, share only the short P-code shown in Bookside. No account details, request data or logs are needed.
+
 ## Audible US progress handoff · alpha.30
 
 Experimental, off by default. This sends a local listening position to Audible. It does not pull the phone’s position into Bookside. Live sync still needs testing on SteamOS.
