@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Download protocol fix · alpha.41
+
+Downloads never actually reached Libation: the download command was one character shorter than the fixed request length the service reads, so the first character of the book ID was consumed by the command field and the service rejected the request and closed the connection. On SteamOS the abrupt close also reset the connection, which the panel reported as an interrupted download about a second after pressing the button. The command is now the same length as every other service request, and a new end-to-end test drives the real worker and the real client over a real socket, including a client that pauses mid-stream, so a protocol mismatch can no longer hide behind idealized test data.
+
+**One more service reinstall is required.** Open **Bookside Audible US** in Desktop Mode, remove and install again, then **Refresh Audible**. The compatibility check reports an older version until this is done. If a download is interrupted and the panel says a service task is still running, wait a few minutes for it to finish before trying again.
+
 ## Download-ready service check · alpha.40
 
 The compatibility line no longer requires the installed Libation service worker to match this plugin byte for byte. It now reports **ready for downloads** whenever the installed worker understands download requests and the service unit allows the longer run, so a service installed from alpha.37 or later keeps working after plugin updates that change unrelated parts of the worker. Only a service from before alpha.37 is reported as older, and a service reinstall in Desktop Mode is still needed once if the check reports an older version.
