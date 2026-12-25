@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Downloads stage on disk · alpha.54
+
+Downloads previously staged the encrypted book and its decrypted copy on a RAM-backed mount capped at 768 MB alongside the extracted Libation runtime, so larger books hit the ceiling mid-decrypt; Libation treats a full disk as a non-fatal retry, leaves the encrypted file and exits cleanly, which the panel reported as protected. The staging folder now lives on real disk inside the service's private state directory, wiped before and after every run and guarded against symlinks, while the RAM mount keeps only the runtime. Service removal also cleans any staging residue. This explains why every failed download peaked near 900 MB and why a persistent app on disk decrypted the same title. Deploy with the in-place service update; no unit changes.
+
 ## Classic decryptable format preferred · alpha.53
 
 Unabridged decrypts the same titles this service could not, because it is a persistent install with one-time device and decryption state on disk, and it requests the classic audio format. The service now keeps Widevine enabled for titles that need it but requests the classic decryptable format by default instead of the xHE-AAC stream, whose decryption needs one-time state the stateless service cannot keep between runs. Deploy with the new in-place service update.
