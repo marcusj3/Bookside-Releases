@@ -17,6 +17,12 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Bluetooth diagnostics · alpha.25
+
+With a local book open, select **Check compatibility**. Press your headset play/pause control once with Quick Access closed, then check again. **Media commands this session** counts Play, Pause and PlayPause requests from all MPRIS clients, excluding Decky’s own buttons. It resets when the player closes. A zero count means no such commands reached the player. The other-player count includes idle media apps.
+
+If Bookside is registered and SteamOS has an idle BlueZ mpris-proxy, select **Test Bluetooth bridge**. This temporarily runs the installed proxy for the current book. It can also forward controls to other players. Retry the gesture and check the count again. Stop offline playback to end the test. The plugin leaves existing proxies alone and installs nothing. A missing proxy does not rule out other Bluetooth routing.
+
 ## Headphone controls · alpha.24
 
 Start a local book in Bookside’s native player, close Quick Access and use your headphones’ play/pause control. Press again to resume. Pausing keeps controls available. Stopping the player releases them.
