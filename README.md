@@ -1,21 +1,41 @@
-# Bookside beta for Decky Loader
+# Bookside 1.0.0 for Decky Loader
 
-An unofficial SteamOS audiobook player for local M4B, M4A and MP3 files. This repository publishes the packaged beta and signed update metadata. An optional Libation setup supports US library metadata, two-way progress sync and downloads of books you choose, one at a time.
+Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapter progress, transport controls and game/book mixer in the Quick Access sidebar. The project targets x86-64 SteamOS handhelds and was developed with a Legion Go S.
 
 ## Install in Gaming Mode
 
-1. In Decky settings, open Developer → Install Plugin from URL.
-2. Enter the following direct ZIP URL and review the installation prompt. This beta replaces any installed Bookside version.
+With Decky Loader installed, open **Decky Settings → Developer → Install Plugin from URL** and enter the stable ZIP URL.
 
 ```text
-https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
+https://github.com/marcusj3/Bookside-Releases/raw/main/stable.zip
 ```
 
-## Update from Bookside
+Alternatively, get **Bookside-1.0.0.zip** from the [1.0.0 release](https://github.com/marcusj3/Bookside-Releases/releases/tag/v1.0.0) and install it through Decky. GitHub's automatically generated source archives are not Decky plugins.
 
-Starting in alpha.15, select **Bookside → Check for updates** while listening. This checks signed version information only. If a newer beta is available, stop offline playback or close Unabridged when ready. Select **Install** beside the offered version to download and verify the ZIP, then review Decky’s confirmation prompt. Pausing alone keeps the player running. On alpha.14 and earlier, stop playback before checking. If your Decky version does not support the prompt, use the installation URL again.
+## Upgrade from alpha.64
 
-The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
+1. Choose **Bookside → Check for updates**. Wait for any active tasks to finish. Stop playback or close the player, choose **Install 1.0.0** and confirm in Decky. The old updater labels the offer as a beta.
+2. **Only if you use the optional Audible US service**, close My Library and open **Bookside Audible US → Update service in place, keep sign-in** in Desktop Mode. If the shortcut is missing, use **Check compatibility → Create Audible US shortcut** first. Approve the administrator prompt to install the privacy update. This keeps the existing session and TPM key.
+3. Check the version in Bookside. Under **Check compatibility**, an updated service should show **Service worker · current**.
+
+## Listen offline
+
+Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` or `~/Libation/Books`. Open **My Library** or choose **Refresh**. Local playback requires no account. Chapter navigation depends on the file's metadata.
+
+- **Playback** shows chapter progress and offers 30-second skips. Bluetooth controls depend on SteamOS routing and headset support.
+- **Mixer** adjusts book and game levels independently. Reset centers the balance and restores both levels to 100%. Hardware buttons control master volume.
+- **Remove download** shows the title before moving the selected local audio file to system Trash. To reclaim space, permanently remove it from Trash in Desktop Mode.
+- **Optional Audible US** uses an unofficial integration. For matched editions, **Sync now** compares bookmark timestamps, including intentional rewinds. Allow time for the phone to sync. Avoid simultaneous playback on both devices.
+
+## Privacy and updates
+
+The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
+
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. At the 1.0 launch both feeds serve the same signed build.
+
+## Earlier release notes
+
+The following entries describe earlier builds. Use the upgrade steps above for 1.0.
 
 ## Compact trash icon · alpha.64
 
