@@ -42,7 +42,18 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.3.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.4.
+
+## Continuous library browsing · 1.0.1-beta.4
+
+**My Library** now scrolls continuously. Search for a title, author or series and use **Downloaded only** with any sort. Covers load as you scroll. Resume shows the percentage of the whole book when its duration is known.
+
+- **Recent** groups saved positions and imported listening dates by Today, This week (Monday onward), This month, Last 3 months, Last 6 months, This year, Older and No listening history. Each book appears once. A missing date can mean history is unavailable. Bookside marks new local completions as Finished.
+- **Title** groups classic cards by initial.
+- **Author** sorts by the first credited author's surname. Expand or collapse authors with two or more matching books. Single books keep their author on the card.
+- **Series** opens one collection at a time and shows the reading order supplied by Libation, including decimal numbers. For books in multiple series, Bookside uses the first listing. Counts reflect matching books in your library. Books without series information appear under No series.
+
+**To enable series on an existing installation**, close My Library and wait for active tasks to finish. In Desktop Mode open **Bookside Audible US → Update service in place, keep sign-in**. Approve the update, then select **My Library → Refresh Audible** in Decky. The update keeps your sign-in and TPM key. The other views work with the previous service. Refresh Audible loads metadata for the current plugin session.
 
 ## Library sorting · 1.0.1-beta.3
 
