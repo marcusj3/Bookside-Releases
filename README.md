@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="artwork/wide.png" width="920" alt="Bookside — a gamer wearing purple headphones reads a book overlooking San Francisco">
+</p>
+
 # Bookside 1.0.0 for Decky Loader
 
 Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapter progress, transport controls and game/book mixer in the Quick Access sidebar. The project targets x86-64 SteamOS handhelds and was developed with a Legion Go S.
