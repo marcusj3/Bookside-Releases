@@ -59,7 +59,11 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.4. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.5. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+
+## Update and compatibility spacing · 1.1.1-beta.5
+
+**Check for updates** and **Compatibility & performance** now share the player's 12-pixel spacing. Update notices, installation controls and the expanded report each have their own space. No Desktop Mode service update is needed.
 
 ## Native player spacing · 1.1.1-beta.4
 
