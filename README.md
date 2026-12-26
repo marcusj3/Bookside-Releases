@@ -2,6 +2,8 @@
 
 Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapter progress, transport controls and game/book mixer in the Quick Access sidebar. The project targets x86-64 SteamOS handhelds and was developed with a Legion Go S.
 
+**Download audiobooks for offline listening directly from My Library.** With the optional Audible US service connected, you can browse your library, download a book and play it in Gaming Mode without opening Unabridged.
+
 ## Install in Gaming Mode
 
 With Decky Loader installed, open **Decky Settings → Developer → Install Plugin from URL** and enter the stable ZIP URL.
@@ -17,6 +19,15 @@ Alternatively, get **Bookside-1.0.0.zip** from the [1.0.0 release](https://githu
 1. Choose **Bookside → Check for updates**. Wait for any active tasks to finish. Stop playback or close the player, choose **Install 1.0.0** and confirm in Decky. The old updater labels the offer as a beta.
 2. **Only if you use the optional Audible US service**, close My Library and open **Bookside Audible US → Update service in place, keep sign-in** in Desktop Mode. If the shortcut is missing, use **Check compatibility → Create Audible US shortcut** first. Approve the administrator prompt to install the privacy update. This keeps the existing session and TPM key.
 3. Check the version in Bookside. Under **Check compatibility**, an updated service should show **Service worker · current**.
+
+## Download an audiobook
+
+1. With the optional Audible US service set up, open **Bookside → My Library → Refresh Audible**. Turn off **Downloaded only** to see books that aren't on your device.
+2. Stop playback and close the player. Select the **↓ Download** icon beside an eligible title marked **Not downloaded**. Bookside handles one book at a time.
+3. Keep Bookside loaded while the transfer runs. The progress bar shows an estimate when the book's duration is known. Wait for the completion message.
+4. Select **Play offline** or **Resume**. Bookside saves the audio in `~/Music/Libation/Books`. You can use **Downloaded only** to find it later without a network connection.
+
+The trash icon moves the local copy to system Trash after confirmation. Your Audible library and saved progress stay intact.
 
 ## Listen offline
 
