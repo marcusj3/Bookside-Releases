@@ -42,7 +42,13 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.1.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.2.
+
+## Simpler compatibility checks · 1.0.1-beta.2
+
+Update from beta.1 with **Bookside → Check for updates**. The compatibility report skips the old TPM storage, service preview and vault tests. It no longer shows setup or removal buttons for those tests. Your saved session, TPM key, preview files and existing Desktop shortcuts stay in place.
+
+If **Bookside Audible US** is missing from your Desktop, open **My Library** and scroll to **Create Audible US shortcut**. This one-time option disappears once the shortcut exists. Use the Desktop shortcut for sign-in, service maintenance or sync settings. No Desktop action is needed for this update.
 
 ## Decky-only player · 1.0.1-beta.1
 
