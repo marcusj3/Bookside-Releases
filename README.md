@@ -4,6 +4,8 @@ Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapte
 
 **Download audiobooks for offline listening directly from My Library.** With the optional Audible US service connected, you can browse your library, download a book and play it in Gaming Mode without opening Unabridged.
 
+[Browse the five Steam graphics](artwork/) · [Download the artwork ZIP](artwork/Bookside-Artwork.zip)
+
 ## Install in Gaming Mode
 
 With Decky Loader installed, open **Decky Settings → Developer → Install Plugin from URL** and enter the stable ZIP URL.
@@ -42,7 +44,15 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.4.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.5.
+
+## Offline cover art · 1.0.1-beta.5
+
+Close My Library and finish any active transfers. In Desktop Mode open **Bookside Audible US → Update service in place, keep sign-in**. Approve the update, then return to **My Library → Refresh Audible**. The update preserves the current sign-in and TPM key.
+
+Refresh requests missing 500 × 500 JPEGs for the whole library, including books without downloaded audio. Bookside contacts Amazon's image server directly with each missing image ID. The server sees your IP address and the requested image IDs. Bookside sends no login tokens, cookies, titles or email with these requests.
+
+The library remains usable while the cache fills. The status shows progress and then the MiB of cached artwork for matching titles with cover IDs. Missing or invalid covers can retry next refresh. Valid files remain in `$XDG_DATA_HOME/bookside/covers-500` (normally `~/.local/share/bookside/covers-500`) when you remove downloaded audio. Existing imported artwork remains a fallback. The cache does not store the Audible catalog or audio.
 
 ## Continuous library browsing · 1.0.1-beta.4
 
