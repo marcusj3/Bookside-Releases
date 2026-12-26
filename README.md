@@ -48,7 +48,13 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.5.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.6.
+
+## Live memory readings · 1.0.1-beta.6
+
+Open **Check compatibility** to see the native player, Bookside backend and Audible service separately. The download progress area also shows service RAM. Readings refresh every three seconds while these views are open. No Desktop Mode service update is required for this change.
+
+The player and backend show resident memory, including shared pages. The service shows current memory charged to its active systemd instances, including temporary files. The 8 GiB limit per instance is a ceiling. Steam's shared interface is excluded. The figures can overlap, so adding them together will not give an exact total. **Idle** indicates no active usage detected. A dash means the reading is unavailable.
 
 ## Offline cover art · 1.0.1-beta.5
 
