@@ -17,6 +17,10 @@ Starting in alpha.15, select **Bookside → Check for updates** while listening.
 
 The first installation relies on HTTPS and your trust in this repository. Subsequent in-panel checks verify a signed version and SHA-256 digest with the public key bundled in the installed plugin. Bookside stages the verified ZIP locally and passes the digest to Decky. The update check contacts GitHub without account credentials or library details.
 
+## Compact trash icon · alpha.64
+
+Downloaded books share one white background across the title and trash icon. The smaller icon stays centered beside long titles and turns red on focus. Its 40 × 40 touch target keeps removal easy to select. Update through Decky. No service changes are needed.
+
 ## Seamless white row · alpha.63
 
 Steam draws its own border and rounded corners on buttons, so after the white was extended the remove button read as a small box beside the card. Its border, shadow and seam-side rounding are now suppressed, the card's seam side is flattened, and only the row's outer ends stay rounded, making card and remove button one continuous bar. Plugin update only; the service is unchanged.
