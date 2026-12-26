@@ -59,7 +59,21 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.2. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.3. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+
+## Player, My Library and performance · 1.1.1-beta.3
+
+The player and library share a violet theme. **My Library** and **Stop** sit together below playback. **Audio mixer** groups the three sliders, with lavender for your book and gold for the game.
+
+**Reset balance** restores 50/50 balance and both volumes to 100%. It dims at the defaults. Open **Game audio** to see full source names. With no game audio detected, book volume remains available.
+
+**Back to player** stays at the top as you browse. The controller's Back action closes refresh options first, then returns to the player. In **Refresh**, choose **Scan device** for an offline scan or **Refresh Audible** to update the catalog and rescan files. Without the Audible service, Refresh scans the device directly.
+
+All titles use the same dark cards. Playable titles have lavender playback text and a separate remove icon. Titles without local audio show their download status and arrow.
+
+Open **Compatibility & performance** for player CPU, player RAM, backend RAM and Audible service RAM. CPU needs two samples, so the first reading can take a few seconds. Select **Compatibility & performance** again to collapse the report.
+
+Player and backend performance checks run only while the readings are visible. The download progress area checks only service RAM while visible. No Desktop Mode service update is needed.
 
 ## Native player polish · 1.1.1-beta.2
 
