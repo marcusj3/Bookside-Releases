@@ -59,7 +59,15 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. Both feeds currently offer stable 1.1.0.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.1. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+
+## Native player speed and sync · 1.1.1-beta.1
+
+Open a book and use **−** or **+** below the playback controls to adjust speed from 0.5× to 2.0× in 0.1× steps. Press the displayed speed to reset to 1.0×. Bookside remembers one setting across books. Speed control uses GStreamer's scaletempo for pitch correction. If that element is missing, normal playback remains available.
+
+Chapter and book countdowns show listening time at the selected speed. The progress bar, saved position, Audible sync and 30-second skips follow the original recording.
+
+**Sync now** stays in the upper-right corner while a book is open. If the book is unmatched, stop playback, select **My Library → Refresh Audible** and reopen the matching edition. Bookside remembers verified local file matches across restarts. It won't sync based on a title alone.
 
 ## Live memory readings · 1.0.1-beta.6
 
