@@ -42,7 +42,28 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. At the 1.0 launch both feeds serve the same signed build.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.1.
+
+## Decky-only player · 1.0.1-beta.1
+
+Open **My Library** to play a book. Bookside no longer launches a Steam app or installs Unabridged, controller templates or Steam artwork. The native player, game mixer, Bluetooth controls and optional Audible US service remain. No service update is required when coming from a fully updated 1.0.0.
+
+**Install this beta** through **Decky Settings → Developer → Install Plugin from URL**. Use the address below once to leave the stable channel. Future beta checks work from Bookside. Stable 1.0.0 stays available at the stable ZIP address.
+
+```text
+https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip
+```
+
+### Optional one-time library migration
+
+If your books are already in Bookside's normal audio folders, leave them there. The migration is for the previous player's active library.
+
+1. Stop playback and close Unabridged. Select **Bookside → Check compatibility → Create library migration shortcut** if it appears.
+2. In Desktop Mode, open **Bookside Library Migration**. Check the file count and storage requirement. The helper copies the active account's indexed audio, covers, chapters, positions and library metadata into Bookside storage. It keeps your existing Bookside bookmarks and does not import the old account credentials.
+3. Leave the originals in place. Choose **No** at the separate app removal prompt if you want to test the copy first. Refresh **My Library** and check a book, its cover, chapter and position. Reopen the helper to retry cleanup.
+4. Only after confirmation, the helper moves the recognized old app and matching desktop menu entry to system Trash. The original library and account data remain on disk. Steam shortcuts are untouched. Remove the old non-Steam entry manually if you no longer want it.
+
+The imported library lives under `$XDG_DATA_HOME/bookside/imported`, normally `~/.local/share/bookside/imported`. Keep enough free space for a second copy of the indexed audio. Linked files and incomplete or changed copies can stop migration. The helper will not overwrite a previous import.
 
 ## Earlier release notes
 
