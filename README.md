@@ -2,7 +2,7 @@
   <img src="artwork/wide.png" width="920" alt="Bookside — a gamer wearing purple headphones reads a book overlooking San Francisco">
 </p>
 
-# Bookside 1.1.0 for Decky Loader
+# Bookside 1.2.0 for Decky Loader
 
 Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapter progress, transport controls and game/book mixer in the Quick Access sidebar. The project targets x86-64 SteamOS handhelds and was developed with a Legion Go S.
 
@@ -18,28 +18,26 @@ With Decky Loader installed, open **Decky Settings → Developer → Install Plu
 https://github.com/marcusj3/Bookside-Releases/raw/main/stable.zip
 ```
 
-Alternatively, get **Bookside-1.1.0.zip** from the [1.1.0 release](https://github.com/marcusj3/Bookside-Releases/releases/tag/v1.1.0) and install it through Decky. GitHub's automatically generated source archives are not Decky plugins.
+Alternatively, get **Bookside-1.2.0.zip** from the [1.2.0 release](https://github.com/marcusj3/Bookside-Releases/releases/tag/v1.2.0) and install it through Decky. GitHub's automatically generated source archives are not Decky plugins.
 
-## What changed in 1.1.0
+## Design and cleanup
 
-Bookside 1.1.0 brings the library, player and game audio mixer together in Decky. This is the stable release of the tested 1.0.1-beta.6 build.
+Bookside 1.2.0 gives the player, mixer and library a consistent violet theme. The controls you use while gaming stay together, and diagnostics stay out of the way until you open them.
 
-- Browse continuously by **Recent**, **Title**, **Author** or **Series**. Search across all three metadata fields and filter to downloaded books.
-- Resume by whole-book percentage, collapse author groups and browse series in reading order.
-- Download audiobooks from **My Library** with the optional Audible US service. **Refresh Audible** also caches available 500 × 500 cover art for offline use.
-- Check player, backend and service memory under **Check compatibility**. Download progress includes live service RAM.
-- Play local books directly in Decky without launching Unabridged or a Steam shortcut.
+- **Native player** keeps My Library and Stop below the player, even with long titles. Sync now is back in the upper right. Adjust playback speed from 0.5× to 2× in 0.1× steps on supported systems. Bookside remembers your speed and recalculates the chapter and book time remaining.
+- **My Library** keeps Back to player and Refresh at the top as you scroll. Use Scan device for local files or Refresh Audible for the online library and a local scan.
+- **Audio mixer** puts Reset balance under the sliders. It restores a 50/50 balance and both individual volumes to 100%. The game selector handles long names and shows when there’s no game audio.
+- **Performance & settings** shows live resource usage and headphone options. Bookside checks performance while the readings are visible. The panel skips legacy service reports, media counters and routine storage tests.
 
-## Upgrade to 1.1.0
+## Upgrade to 1.2.0
 
-1. Open **Bookside → Check for updates**. Finish active transfers, stop playback, choose **Install 1.1.0** and confirm in Decky.
-2. **Already using the beta.5 or beta.6 service?** No Desktop Mode step is needed. Local-only playback also needs no service update.
-3. **Upgrading an older Audible US service, including 1.0.0?** Close My Library. In Desktop Mode choose **Bookside Audible US → Update service in place, keep sign-in** and approve the update. This preserves your sign-in and TPM key. If the shortcut is missing, create it from **My Library** first.
-4. For Audible titles, open **My Library → Refresh Audible** to load series and artwork. Cover requests send image IDs to Amazon's image server without account credentials.
+Open **Bookside → Check for updates**. Finish any transfers, stop playback, choose **Install 1.2.0** and confirm in Decky. Users on stable 1.1.0 or the 1.1.1 betas can update directly. No Desktop Mode service update or new sign-in is needed for this release.
+
+If you use an Audible US service older than the one shipped with 1.1.0, open **Bookside Audible US → Update service in place, keep sign-in** in Desktop Mode. Local playback requires no service.
 
 ## Download an audiobook
 
-1. With the optional Audible US service set up, open **Bookside → My Library → Refresh Audible**. Turn off **Downloaded only** to see books that aren't on your device.
+1. With the optional Audible US service set up, open **Bookside → My Library → Refresh → Refresh Audible**. Turn off **Downloaded only** to see books that aren't on your device.
 2. Stop playback and close the player. Select the **↓ Download** icon beside an eligible title marked **Not downloaded**. Bookside handles one book at a time.
 3. Keep Bookside loaded while the transfer runs. The progress bar shows an estimate when the book's duration is known. Wait for the completion message.
 4. Select **Play offline** or **Resume**. Bookside saves the audio in `~/Music/Libation/Books`. You can use **Downloaded only** to find it later without a network connection.
@@ -48,7 +46,7 @@ The trash icon moves the local copy to system Trash after confirmation. Your Aud
 
 ## Listen offline
 
-Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` or `~/Libation/Books`. Open **My Library** or choose **Refresh**. Local playback requires no account. Chapter navigation depends on the file's metadata.
+Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` or `~/Libation/Books`. Open **My Library** or choose **Refresh → Scan device**. Without the Audible service, **Refresh** scans local files directly. Local playback requires no account. Chapter navigation depends on the file's metadata.
 
 - **Playback** shows chapter progress and offers 30-second skips. Bluetooth controls depend on SteamOS routing and headset support.
 - **Mixer** adjusts book and game levels independently. Reset centers the balance and restores both levels to 100%. Hardware buttons control master volume.
@@ -59,7 +57,10 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.1.1-beta.7. To switch from stable, install the beta ZIP using Decky’s Install Plugin from URL.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. Both feeds currently offer stable 1.2.0. After installing 1.2.0, Bookside follows the stable feed. To test a future beta, install the beta ZIP when a prerelease is available.
+
+<details>
+<summary>Earlier 1.1.1 beta changes included in 1.2.0</summary>
 
 ## Performance & settings · 1.1.1-beta.7
 
@@ -102,6 +103,8 @@ Open a book and use **−** or **+** below the playback controls to adjust speed
 Chapter and book countdowns show listening time at the selected speed. The progress bar, saved position, Audible sync and 30-second skips follow the original recording.
 
 **Sync now** stays in the upper-right corner while a book is open. If the book is unmatched, stop playback, select **My Library → Refresh Audible** and reopen the matching edition. Bookside remembers verified local file matches across restarts. It won't sync based on a title alone.
+
+</details>
 
 ## Live memory readings · 1.0.1-beta.6
 
