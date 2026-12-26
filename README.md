@@ -2,7 +2,7 @@
   <img src="artwork/wide.png" width="920" alt="Bookside — a gamer wearing purple headphones reads a book overlooking San Francisco">
 </p>
 
-# Bookside 1.0.0 for Decky Loader
+# Bookside 1.1.0 for Decky Loader
 
 Listen to audiobooks while gaming on SteamOS. Bookside puts your library, chapter progress, transport controls and game/book mixer in the Quick Access sidebar. The project targets x86-64 SteamOS handhelds and was developed with a Legion Go S.
 
@@ -18,13 +18,24 @@ With Decky Loader installed, open **Decky Settings → Developer → Install Plu
 https://github.com/marcusj3/Bookside-Releases/raw/main/stable.zip
 ```
 
-Alternatively, get **Bookside-1.0.0.zip** from the [1.0.0 release](https://github.com/marcusj3/Bookside-Releases/releases/tag/v1.0.0) and install it through Decky. GitHub's automatically generated source archives are not Decky plugins.
+Alternatively, get **Bookside-1.1.0.zip** from the [1.1.0 release](https://github.com/marcusj3/Bookside-Releases/releases/tag/v1.1.0) and install it through Decky. GitHub's automatically generated source archives are not Decky plugins.
 
-## Upgrade from alpha.64
+## What changed in 1.1.0
 
-1. Choose **Bookside → Check for updates**. Wait for any active tasks to finish. Stop playback or close the player, choose **Install 1.0.0** and confirm in Decky. The old updater labels the offer as a beta.
-2. **Only if you use the optional Audible US service**, close My Library and open **Bookside Audible US → Update service in place, keep sign-in** in Desktop Mode. If the shortcut is missing, use **Check compatibility → Create Audible US shortcut** first. Approve the administrator prompt to install the privacy update. This keeps the existing session and TPM key.
-3. Check the version in Bookside. Under **Check compatibility**, an updated service should show **Service worker · current**.
+Bookside 1.1.0 brings the library, player and game audio mixer together in Decky. This is the stable release of the tested 1.0.1-beta.6 build.
+
+- Browse continuously by **Recent**, **Title**, **Author** or **Series**. Search across all three metadata fields and filter to downloaded books.
+- Resume by whole-book percentage, collapse author groups and browse series in reading order.
+- Download audiobooks from **My Library** with the optional Audible US service. **Refresh Audible** also caches available 500 × 500 cover art for offline use.
+- Check player, backend and service memory under **Check compatibility**. Download progress includes live service RAM.
+- Play local books directly in Decky without launching Unabridged or a Steam shortcut.
+
+## Upgrade to 1.1.0
+
+1. Open **Bookside → Check for updates**. Finish active transfers, stop playback, choose **Install 1.1.0** and confirm in Decky.
+2. **Already using the beta.5 or beta.6 service?** No Desktop Mode step is needed. Local-only playback also needs no service update.
+3. **Upgrading an older Audible US service, including 1.0.0?** Close My Library. In Desktop Mode choose **Bookside Audible US → Update service in place, keep sign-in** and approve the update. This preserves your sign-in and TPM key. If the shortcut is missing, create it from **My Library** first.
+4. For Audible titles, open **My Library → Refresh Audible** to load series and artwork. Cover requests send image IDs to Amazon's image server without account credentials.
 
 ## Download an audiobook
 
@@ -48,7 +59,7 @@ Put playable M4B, M4A or MP3 files in `~/Audiobooks`, `~/Music/Libation/Books` o
 
 The optional service runs under a separate identity with a TPM-protected key. Apps running as your SteamOS user can request supported service operations. Keep login links, diagnostics and your library private. Version 1.0 stops copying raw third-party errors and book IDs into new worker diagnostics. Updating does not erase old records.
 
-The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. The current beta is 1.0.1-beta.6.
+The first installation relies on HTTPS and your trust in this repository. Later in-panel installs verify signed version metadata and the package checksum. Stable builds use the stable feed. The [beta ZIP](https://github.com/marcusj3/Bookside-Releases/raw/main/beta.zip) is for testing prereleases when available. Both feeds currently offer stable 1.1.0.
 
 ## Live memory readings · 1.0.1-beta.6
 
